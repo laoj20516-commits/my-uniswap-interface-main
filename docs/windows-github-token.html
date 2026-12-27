@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Windows 生成 GitHub Pages 令牌</title>
+  <style>
+    body { margin: 0; font-family: "Segoe UI", sans-serif; background: #f4f7fb; color: #122033; line-height: 1.5; }
+    main { width: min(720px, 100%); margin: 0 auto; padding: 20px 16px 40px; }
+    a.button { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 14px; border-radius: 10px; background: #0f6cbd; color: #fff; text-decoration: none; }
+    section { background: #fff; border: 1px solid #d7e0ec; border-radius: 14px; padding: 14px; margin-top: 12px; }
+    code { word-break: break-all; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>在 Windows 上生成 GitHub Pages 令牌</h1>
+    <p>这个页面只打开 GitHub 官方创建页。它不会读取、保存或上传令牌。</p>
+    <section>
+      <h2>1. 打开预填页面</h2>
+      <p>请先用 <strong>laoj20516-commits</strong> 登录 GitHub，再点下面的按钮。</p>
+      <p>
+        <a class="button" href="https://github.com/settings/personal-access-tokens/new?name=Pages-enable&amp;description=Enable+GitHub+Pages+for+my-uniswap-interface-main&amp;target_name=laoj20516-commits&amp;expires_in=7&amp;administration=write&amp;pages=write&amp;contents=read">打开 GitHub 令牌创建页</a>
+      </p>
+      <p>也可以下载后双击运行：
+        <a href="setup-github-token.bat">setup-github-token.bat</a>
+        或
+        <a href="setup-github-token.ps1">setup-github-token.ps1</a>
+      </p>
+    </section>
+    <section>
+      <h2>2. 在 GitHub 页面确认</h2>
+      <ol>
+        <li>Resource owner 选 <code>laoj20516-commits</code>。</li>
+        <li>Repository access 选 Only select repositories，只勾选 <code>my-uniswap-interface-main</code>。</li>
+        <li>确认 Administration 为 Read and write，Pages 为 Read and write。Contents 保持 Read 即可。启用 Pages 不需要勾选全部仓库权限。</li>
+        <li>有效期已预填 7 天。点 Generate token，然后复制令牌。</li>
+      </ol>
+    </section>
+    <section>
+      <h2>3. 令牌只放在本机</h2>
+      <p>不要把令牌发到聊天、邮件或网页表单。在 Windows PowerShell 中可以只给当前窗口设置：</p>
+      <p><code>$env:GH_TOKEN = "粘贴令牌"</code></p>
+      <p>这台云端环境读不到你 Windows 电脑上的环境变量。如果要让云端代理继续启用 Pages，需要把令牌放到该任务可用的密钥中，不要发到对话里。</p>
+    </section>
+  </main>
+</body>
+</html>
