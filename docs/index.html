@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0f172a">
+  <title>GitHub 浏览器设置：my-uniswap-interface-main</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #122033;
+      --muted: #52627a;
+      --line: #d7e0ec;
+      --accent: #0f6cbd;
+      --accent-text: #ffffff;
+      --ok: #0f7a45;
+      --warn: #8a4b08;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    main {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: 16px 14px 40px;
+    }
+    h1 { font-size: 1.35rem; margin: 8px 0 6px; }
+    h2 { font-size: 1.05rem; margin: 0 0 8px; }
+    p, li { color: var(--text); }
+    .muted { color: var(--muted); }
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 12px;
+    }
+    a.button, button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 0;
+      background: var(--accent);
+      color: var(--accent-text);
+      text-decoration: none;
+      font-size: 1rem;
+      margin: 6px 6px 0 0;
+    }
+    button.secondary, a.secondary {
+      background: #e8eef6;
+      color: var(--text);
+    }
+    textarea, pre {
+      width: 100%;
+      min-height: 92px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 10px;
+      font: 13px/1.45 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      white-space: pre-wrap;
+      word-break: break-all;
+      background: #f8fafc;
+    }
+    .status { margin-top: 8px; font-size: 0.95rem; }
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+    ol { padding-left: 1.2rem; }
+    @media (max-width: 520px) {
+      a.button, button { width: 100%; margin-right: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>在手机浏览器中设置 GitHub 仓库</h1>
+    <p class="muted">这个页面只在你的浏览器本地运行，不依赖后端，也不会把私钥上传到任何服务器。目标仓库是 <strong>laoj20516-commits/my-uniswap-interface-main</strong>。</p>
+
+    <section>
+      <h2>1. 打开或创建仓库</h2>
+      <p>这个仓库目前已经存在。优先直接打开。只有在打开后显示不存在时，才去新建页面创建同名仓库。</p>
+      <a class="button" href="https://github.com/laoj20516-commits/my-uniswap-interface-main" target="_blank" rel="noopener">打开现有仓库</a>
+      <a class="button secondary" href="https://github.com/new" target="_blank" rel="noopener">打开新建仓库页面</a>
+      <a class="button secondary" href="https://github.com/laoj20516-commits/my-uniswap-interface-main/upload/main" target="_blank" rel="noopener">打开网页上传文件</a>
+      <ol>
+        <li>如果仓库已存在，确认所有者是 <code>laoj20516-commits</code>，仓库名是 <code>my-uniswap-interface-main</code>，默认分支是 <code>main</code>。</li>
+        <li>如果需要新建：Repository name 填 <code>my-uniswap-interface-main</code>，按需要选择 Public 或 Private，然后创建。</li>
+        <li>GitHub 网页支持把文件拖进上传页，或点选文件上传。手机浏览器通常使用“选择文件”，不一定支持拖拽。</li>
+        <li>网页上传适合少量文件。完整仓库体积很大，不适合在手机浏览器里逐个上传整个工程。</li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>2. 在浏览器中生成 SSH 密钥</h2>
+      <p>页面使用浏览器的 WebCrypto API 在本机生成 Ed25519 密钥。公钥用于粘贴到 GitHub。私钥只提供本地下载，请勿发给任何人。</p>
+      <button id="generateBtn" type="button">生成 SSH 密钥对</button>
+      <button id="downloadPrivateBtn" class="secondary" type="button" disabled>下载私钥文件</button>
+      <p id="keyStatus" class="status muted">尚未生成密钥。</p>
+      <label for="publicKey">公钥，粘贴到 GitHub SSH Keys</label>
+      <textarea id="publicKey" readonly placeholder="生成后，这里会显示 ssh-ed25519 公钥"></textarea>
+      <button id="copyPublicBtn" class="secondary" type="button" disabled>复制公钥</button>
+      <a class="button" href="https://github.com/settings/ssh/new" target="_blank" rel="noopener">打开 GitHub 添加 SSH Key 页面</a>
+      <ol>
+        <li>点“生成 SSH 密钥对”。</li>
+        <li>复制公钥。</li>
+        <li>打开 GitHub 添加 SSH Key 页面，Title 可填 <code>phone-browser</code>，Key 粘贴公钥并保存。</li>
+        <li>下载私钥并妥善保存。GitHub 只需要公钥，不需要私钥。</li>
+      </ol>
+      <p class="warn">说明：WebAuthn 用于浏览器登录和通行密钥，不能代替 GitHub SSH 密钥。本页不使用 WebAuthn 生成 SSH 密钥。若浏览器提示当前页面不是安全环境，请通过 HTTPS 打开本页，不要依赖不安全的本地预览。</p>
+    </section>
+
+    <section>
+      <h2>3. 一键复制命令</h2>
+      <p>浏览器可以完成打开仓库、上传公钥和少量文件。克隆、拉取和推送仍需要手机上的终端应用执行。下面命令可一键复制。</p>
+      <pre id="commandBlock">pkg update -y
+pkg install -y git openssh git-lfs
+git config --global user.name "laoj20516-commits"
+git config --global user.email "laoj20516@gmail.com"
+git clone git@github.com:laoj20516-commits/my-uniswap-interface-main.git
+cd my-uniswap-interface-main
+git remote -v
+git pull origin main</pre>
+      <button id="copyCommandsBtn" type="button">一键复制全部命令</button>
+      <p id="copyStatus" class="status muted"></p>
+    </section>
+  </main>
+
+  <script>
+    const statusEl = document.getElementById("keyStatus");
+    const publicKeyEl = document.getElementById("publicKey");
+    const generateBtn = document.getElementById("generateBtn");
+    const copyPublicBtn = document.getElementById("copyPublicBtn");
+    const downloadPrivateBtn = document.getElementById("downloadPrivateBtn");
+    const copyCommandsBtn = document.getElementById("copyCommandsBtn");
+    const copyStatusEl = document.getElementById("copyStatus");
+    let privateKeyPem = "";
+
+    function setStatus(text, kind) {
+      statusEl.textContent = text;
+      statusEl.className = "status " + (kind || "muted");
+    }
+
+    function concatBytes(parts) {
+      const total = parts.reduce((sum, part) => sum + part.length, 0);
+      const out = new Uint8Array(total);
+      let offset = 0;
+      for (const part of parts) {
+        out.set(part, offset);
+        offset += part.length;
+      }
+      return out;
+    }
+
+    function u32(value) {
+      return new Uint8Array([(value >>> 24) & 255, (value >>> 16) & 255, (value >>> 8) & 255, value & 255]);
+    }
+
+    function sshString(bytes) {
+      return concatBytes([u32(bytes.length), bytes]);
+    }
+
+    function utf8(text) {
+      return new TextEncoder().encode(text);
+    }
+
+    function base64(bytes) {
+      let binary = "";
+      bytes.forEach((b) => { binary += String.fromCharCode(b); });
+      return btoa(binary);
+    }
+
+    function base64UrlToBytes(value) {
+      const padded = value.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((value.length + 3) % 4);
+      const binary = atob(padded);
+      const out = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) out[i] = binary.charCodeAt(i);
+      return out;
+    }
+
+    function opensshPublicKey(rawPublic) {
+      const blob = concatBytes([sshString(utf8("ssh-ed25519")), sshString(rawPublic)]);
+      return "ssh-ed25519 " + base64(blob) + " phone-browser";
+    }
+
+    function opensshPrivateKey(rawPublic, rawPrivate, comment) {
+      const publicBlob = concatBytes([sshString(utf8("ssh-ed25519")), sshString(rawPublic)]);
+      const privateBlob = concatBytes([sshString(utf8("ssh-ed25519")), sshString(concatBytes([rawPrivate, rawPublic]))]);
+      const check = crypto.getRandomValues(new Uint8Array(4));
+      let inner = concatBytes([
+        check,
+        check,
+        privateBlob,
+        sshString(utf8(comment))
+      ]);
+      const padLen = (8 - (inner.length % 8)) % 8;
+      const padding = new Uint8Array(padLen);
+      for (let i = 0; i < padLen; i++) padding[i] = i + 1;
+      inner = concatBytes([inner, padding]);
+      const outer = concatBytes([
+        utf8("openssh-key-v1"),
+        new Uint8Array([0]),
+        sshString(utf8("none")),
+        sshString(utf8("none")),
+        sshString(new Uint8Array()),
+        u32(1),
+        sshString(publicBlob),
+        sshString(inner)
+      ]);
+      const b64 = base64(outer).replace(/(.{70})/g, "$1\n");
+      return "-----BEGIN OPENSSH PRIVATE KEY-----\n" + b64 + "\n-----END OPENSSH PRIVATE KEY-----\n";
+    }
+
+    async function copyText(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return;
+      }
+      const area = document.createElement("textarea");
+      area.value = text;
+      document.body.appendChild(area);
+      area.select();
+      document.execCommand("copy");
+      area.remove();
+    }
+
+    generateBtn.addEventListener("click", async () => {
+      try {
+        if (!window.crypto || !crypto.subtle) {
+          throw new Error("当前浏览器不支持 WebCrypto，或页面不是安全环境。");
+        }
+        setStatus("正在本机生成密钥…", "muted");
+        const keyPair = await crypto.subtle.generateKey({ name: "Ed25519" }, true, ["sign", "verify"]);
+        const rawPublic = new Uint8Array(await crypto.subtle.exportKey("raw", keyPair.publicKey));
+        const jwk = await crypto.subtle.exportKey("jwk", keyPair.privateKey);
+        const rawPrivate = base64UrlToBytes(jwk.d);
+        const publicKey = opensshPublicKey(rawPublic);
+        privateKeyPem = opensshPrivateKey(rawPublic, rawPrivate, "phone-browser");
+        publicKeyEl.value = publicKey;
+        copyPublicBtn.disabled = false;
+        downloadPrivateBtn.disabled = false;
+        setStatus("密钥已在本机生成。请复制公钥到 GitHub，并下载保存私钥。", "ok");
+      } catch (error) {
+        privateKeyPem = "";
+        setStatus(error && error.message ? error.message : "生成失败", "warn");
+      }
+    });
+
+    copyPublicBtn.addEventListener("click", async () => {
+      try {
+        await copyText(publicKeyEl.value);
+        setStatus("公钥已复制。", "ok");
+      } catch (error) {
+        setStatus("复制失败，请手动长按选择公钥。", "warn");
+      }
+    });
+
+    downloadPrivateBtn.addEventListener("click", () => {
+      if (!privateKeyPem) return;
+      const blob = new Blob([privateKeyPem], { type: "application/octet-stream" });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "id_ed25519";
+      link.click();
+      URL.revokeObjectURL(url);
+      setStatus("私钥文件已开始下载。请勿把私钥发给别人或提交到仓库。", "ok");
+    });
+
+    copyCommandsBtn.addEventListener("click", async () => {
+      try {
+        await copyText(document.getElementById("commandBlock").textContent);
+        copyStatusEl.textContent = "全部命令已复制。";
+        copyStatusEl.className = "status ok";
+      } catch (error) {
+        copyStatusEl.textContent = "复制失败，请手动选择命令文本。";
+        copyStatusEl.className = "status warn";
+      }
+    });
+  </script>
+</body>
+</html>
